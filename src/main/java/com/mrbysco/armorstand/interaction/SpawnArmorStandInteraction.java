@@ -6,7 +6,6 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.asset.type.blockhitbox.BlockBoundingBoxes;
@@ -21,18 +20,19 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
 import com.hypixel.hytale.server.core.prefab.PrefabCopyableComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
 import com.hypixel.hytale.server.core.universe.world.npc.INonPlayerCharacter;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
 import it.unimi.dsi.fastutil.Pair;
+import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
+import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 public class SpawnArmorStandInteraction extends SimpleBlockInteraction {
 	public static final BuilderCodec<SpawnArmorStandInteraction> CODEC = BuilderCodec.builder(
@@ -47,11 +47,11 @@ public class SpawnArmorStandInteraction extends SimpleBlockInteraction {
 	public boolean isLight = false;
 
 	@Override
-	protected void interactWithBlock(@Nonnull World world, @Nonnull CommandBuffer<EntityStore> commandBuffer,
-	                                 @Nonnull InteractionType type, @Nonnull InteractionContext context,
-	                                 @Nullable ItemStack itemStack, @Nonnull Vector3i targetBlock,
-	                                 @Nonnull CooldownHandler cooldownHandler) {
-		if (itemStack == null) return;
+	protected void interactWithBlock(@NonNullDecl World world, @NonNullDecl CommandBuffer<EntityStore> commandBuffer,
+	                                 @NonNullDecl InteractionType type, @NonNullDecl InteractionContext context,
+	                                 @NullableDecl ItemStack itemInHand, @NonNullDecl ChunkGrid chunkGrid,
+	                                 @NonNullDecl Vector3i targetBlock, @NonNullDecl CooldownHandler cooldownHandler) {
+		if (itemInHand == null) return;
 
 		Ref<EntityStore> ref = context.getEntity();
 		Vector3d targetPosition = new Vector3d(targetBlock);
@@ -97,10 +97,10 @@ public class SpawnArmorStandInteraction extends SimpleBlockInteraction {
 	}
 
 	@Override
-	protected void simulateInteractWithBlock(@Nonnull InteractionType type,
-	                                         @Nonnull InteractionContext interactionContext,
-	                                         @Nullable ItemStack itemStack, @Nonnull World world,
-	                                         @Nonnull Vector3i targetBlock) {
+	protected void simulateInteractWithBlock(@NonNullDecl InteractionType type,
+	                                         @NonNullDecl InteractionContext context,
+	                                         @NullableDecl ItemStack itemInHand, @NonNullDecl World world,
+	                                         @NonNullDecl ChunkGrid chunkGrid, @NonNullDecl Vector3i targetBlock) {
 
 	}
 }

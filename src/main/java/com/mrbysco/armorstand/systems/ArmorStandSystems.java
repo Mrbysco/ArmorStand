@@ -13,7 +13,8 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.NPCPlugin;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.NPCSystems;
 import com.mrbysco.armorstand.util.InventoryUtil;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
@@ -27,7 +28,7 @@ public class ArmorStandSystems {
 	public static class DropDeathItems extends DeathSystems.OnDeathSystem {
 		@Nonnull
 		private static final Query<EntityStore> QUERY = Query.and(
-				NPCEntity.getComponentType(), TransformComponent.getComponentType(), HeadRotation.getComponentType(), Query.not(Player.getComponentType())
+				NPCPlugin.get().getNpcComponentType(), TransformComponent.getComponentType(), HeadRotation.getComponentType(), Query.not(Player.getComponentType())
 		);
 
 		@Nonnull
@@ -54,11 +55,11 @@ public class ArmorStandSystems {
 				@Nonnull Store<EntityStore> store,
 				@Nonnull CommandBuffer<EntityStore> commandBuffer
 		) {
-			NPCEntity npcentity = commandBuffer.getComponent(ref, Objects.requireNonNull(NPCEntity.getComponentType()));
+			NPCComponent npcComponent = commandBuffer.getComponent(ref, Objects.requireNonNull(NPCPlugin.get().getNpcComponentType()));
 
-			assert npcentity != null;
+			assert npcComponent != null;
 
-			String npcTypeID = npcentity.getNPCTypeId();
+			String npcTypeID = npcComponent.getNPCTypeId();
 
 			if (npcTypeID.equals("Armor_Stand")) {
 				TransformComponent transformcomponent = store.getComponent(ref, TransformComponent.getComponentType());
